@@ -4,10 +4,9 @@ function M.apply(config, wezterm)
 	config.hide_tab_bar_if_only_one_tab = true
 	config.show_new_tab_button_in_tab_bar = false
 
-	config.colors = {
-		tab_bar = {
-			inactive_tab_edge = "none",
-		},
+	config.colors = config.colors or {}
+	config.colors.tab_bar = {
+		inactive_tab_edge = "none",
 	}
 
 	local SOLID_LEFT_ARROW = wezterm.nerdfonts.ple_lower_right_triangle
