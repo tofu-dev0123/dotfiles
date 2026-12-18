@@ -9,6 +9,7 @@ macOS 向けの開発環境設定ファイル（dotfiles）を管理するリポ
 - **AeroSpace** - i3 風タイル型ウィンドウマネージャ
 - **Zsh** - シェル設定（エイリアス、fzf 連携、`pj` によるプロジェクトジャンプ等）
 - **Starship** - プロンプト設定
+- **Raycast** - ランチャー
 
 ## セットアップ方式
 
@@ -21,7 +22,7 @@ home-manager (Nix) への移行は段階的に進行中で、Phase 1 ([#51](http
 | Neovim / WezTerm / AeroSpace | home-manager (`mkOutOfStoreSymlink`) |
 | fzf | home-manager (`programs.fzf`)（zsh 統合自動有効化） |
 | cosign / cowsay / eza / fd / gh / jq / lazygit / lazydocker / luacheck / railway / serie / shellcheck / stylua | home-manager (`home.packages`) |
-| GUI / Cask アプリ (1Password / WezTerm 等) | Homebrew (`Brewfile`) |
+| GUI / Cask アプリ (1Password / WezTerm / Raycast 等) | Homebrew (`Brewfile`) |
 | プロジェクト固有のランタイム (ruby / node 等) | プロジェクト側 `flake.nix` + direnv（dotfiles では扱わない） |
 | Claude Code のユーザー設定 (`~/.claude`) | [conventions](https://github.com/tofu-dev0123/conventions) の `user` ターゲットの sync（dotfiles では扱わない） |
 
@@ -298,6 +299,9 @@ direnv allow
 ## 補足: 個別ツールの方針
 
 - **aws CLI キャッシュ** (`~/.aws/cli/`, `~/.aws/sso/`): aws CLI が `~/.aws` 直下を参照する仕様で XDG 化が困難なため `~/.aws` のまま維持する方針です（[#42](https://github.com/tofu-dev0123/dotfiles/issues/42) で議論し [#54](https://github.com/tofu-dev0123/dotfiles/issues/54) で確定）。
+- **Raycast**: Brewfile の cask で入れます。設定は Raycast 内の暗号化された DB に保存され、テキストで扱えないため dotfiles では管理しません（[#114](https://github.com/tofu-dev0123/dotfiles/issues/114)）。
+  - 初回設定: Raycast の Settings → General → Raycast Hotkey で、起動キーを `⇧⇧`（Shift を2回すばやく押す）にします。Spotlight の `Cmd+Space` はそのまま残します
+  - 別の Mac へ移すとき: 移行元で「Export Settings & Data」を実行して `.rayconfig` を書き出し、移行先で「Import Settings & Data」で読み込みます。`.rayconfig` は個人データを含むため、リポジトリには入れません
 
 ## CI
 
