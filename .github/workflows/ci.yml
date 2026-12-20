@@ -35,27 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate SKILL.md frontmatter
-        run: |
-          failed=0
-          while IFS= read -r file; do
-            # フロントマターの開始確認
-            if ! head -1 "$file" | grep -q '^---$'; then
-              echo "ERROR: フロントマターがありません: $file"
-              failed=1
-              continue
-            fi
-            # name フィールドの確認
-            if ! awk '/^---$/{f++} f==1' "$file" | grep -q '^name:'; then
-              echo "ERROR: name フィールドがありません: $file"
-              failed=1
-            fi
-            # description フィールドの確認
-            if ! awk '/^---$/{f++} f==1' "$file" | grep -q '^description:'; then
-              echo "ERROR: description フィールドがありません: $file"
-              failed=1
-            fi
-          done < <(find .claude/skills -name 'SKILL.md')
-          exit $failed
+        run: ./scripts/validate-skills
 
   nix-fmt:
     name: Nix Format Check

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# .claude/skills 配下の SKILL.md のフロントマターを検証する。
+# scripts/check と CI（.github/workflows/ci.yml）の両方から呼ぶ。
+# 1 件でも不備があれば終了コード 1 で終わる。
+set -uo pipefail
+
+cd "$(dirname "$0")/.." || exit 1
+
+failed=0
+while IFS= read -r file; do
+  if ! grep -q '^---$' <<<"$(head -1 "$file")"; then
+    echo "  ERROR: フロントマターがありません: $file"
+    failed=1
+    continue
+  fi
+  if ! grep -q '^name:' <<<"$(awk '/^---$/{f++} f==1' "$file")"; then
+    echo "  ERROR: name フィールドがありません: $file"
+    failed=1
+  fi
+  if ! grep -q '^description:' <<<"$(awk '/^---$/{f++} f==1' "$file")"; then
+    echo "  ERROR: description フィールドがありません: $file"
+    failed=1
+  fi
+done < <(find .claude/skills -name 'SKILL.md')
+
+exit $failed
