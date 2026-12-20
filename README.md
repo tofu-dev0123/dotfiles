@@ -311,7 +311,7 @@ GitHub Actions で以下のチェックを自動実行します（PR・main push
 |---|---|
 | ShellCheck | リポジトリ内のシェルスクリプト全般の静的解析 |
 | Luacheck | `nvim/.config/nvim/lua/` 配下の Lua ファイル解析 |
-| SKILL.md Validation | `.claude/skills/**/SKILL.md` のフロントマター検証 |
+| SKILL.md Validation | `.claude/skills/**/SKILL.md` のフロントマター検証（`scripts/validate-skills` を実行。`./scripts/check` からも同じものを呼ぶ） |
 | Symlink Source Check | 各ツール配下の `*.nix`（`nvim/nvim.nix` / `wezterm/wezterm.nix` / `aerospace/aerospace.nix`）が参照するファイル・ディレクトリの存在確認 |
 
 ## Claude Code カスタムスキル
